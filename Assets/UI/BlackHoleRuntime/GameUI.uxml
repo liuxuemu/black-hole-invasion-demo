@@ -1,0 +1,223 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="GameUI.uss" />
+
+    <ui:VisualElement name="app-root" class="app-root">
+        <ui:VisualElement class="atmosphere-grid" picking-mode="Ignore" />
+        <ui:VisualElement class="atmosphere-glow" picking-mode="Ignore" />
+
+        <ui:VisualElement name="title-screen" class="screen title-screen">
+            <ui:VisualElement class="title-orbit" picking-mode="Ignore">
+                <ui:VisualElement class="orbit-ring orbit-ring-a" />
+                <ui:VisualElement class="orbit-ring orbit-ring-b" />
+                <ui:VisualElement class="orbit-core" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="title-content">
+                <ui:Label text="城市吞噬协议" class="eyebrow" />
+                <ui:Label name="title-cn" text="黑洞" class="title-cn" />
+                <ui:Label name="title-en" text="入侵" class="title-en" />
+                <ui:Label text="吞噬城市 · 突破极限" class="title-subtitle" />
+
+                <ui:VisualElement class="menu-stack">
+                    <ui:Button name="start-button" text="开始入侵" class="menu-button menu-button-primary" />
+                    <ui:Button name="title-settings-button" text="设置" class="menu-button" />
+                    <ui:Button name="exit-button" text="退出游戏" class="menu-button menu-button-quiet" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="title-footer">
+                <ui:Label text="WASD / 方向键移动 · 手机使用虚拟摇杆" class="footer-copy" />
+                <ui:Label name="best-label" text="最高等级  1" class="footer-stat" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="hud-screen" class="screen hud-screen hidden">
+            <ui:VisualElement class="hud-top">
+                <ui:VisualElement class="xp-cluster glass-panel">
+                    <ui:VisualElement class="level-badge">
+                        <ui:Label text="等级" class="level-caption" />
+                        <ui:Label name="level-label" text="1" class="level-number" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="xp-stack">
+                        <ui:VisualElement class="xp-title-row">
+                            <ui:Label text="经验" class="xp-title" />
+                            <ui:Label name="xp-label" text="0 / 5" class="xp-value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="xp-track" class="xp-track">
+                            <ui:VisualElement name="xp-lag" class="xp-fill xp-fill-lag" />
+                            <ui:VisualElement name="xp-fill" class="xp-fill xp-fill-live" />
+                            <ui:VisualElement class="xp-sheen" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="radius-label" text="半径 1.00 米" class="radius-readout" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="timer-shell glass-panel">
+                    <ui:Label text="时间" class="panel-kicker" />
+                    <ui:Label name="timer-label" text="02:30" class="timer-label" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="rank-shell glass-panel">
+                    <ui:Label text="城市排名" class="panel-kicker" />
+                    <ui:VisualElement class="rank-value-row">
+                        <ui:Label name="rank-label" text="第 1 名" class="rank-label" />
+                        <ui:Label name="rank-sub-label" text="4 个黑洞" class="rank-sub-label" />
+                    </ui:VisualElement>
+                    <ui:Label name="score-label" text="0 经验" class="score-label" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="city-progress-shell glass-panel">
+                <ui:VisualElement class="city-progress-header">
+                    <ui:Label text="城市吞噬进度" class="xp-title" />
+                    <ui:Label name="clear-progress-label" text="0.0%" class="city-progress-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="city-progress-track">
+                    <ui:VisualElement name="clear-progress-fill" class="city-progress-fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="level-banner" class="level-banner hidden" picking-mode="Ignore">
+                <ui:Label text="吞噬范围提升" class="level-banner-kicker" />
+                <ui:Label name="level-banner-title" text="等级 2" class="level-banner-title" />
+                <ui:Label name="level-banner-unlock" text="新的城市目标已解锁" class="level-banner-unlock" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="hud-right">
+                <ui:Button name="pause-button" text="Ⅱ" class="icon-button" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="hud-bottom">
+                <ui:VisualElement class="control-hint glass-panel">
+                    <ui:Label name="move-hint" text="WASD / 方向键移动" class="control-hint-main" />
+                    <ui:Label text="吞噬比黑洞更小的物体" class="control-hint-sub" />
+                </ui:VisualElement>
+                <ui:VisualElement class="mass-pill glass-panel">
+                    <ui:Label text="质量" class="panel-kicker" />
+                    <ui:Label name="mass-label" text="0" class="mass-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="joystick-root" class="joystick-root hidden">
+                <ui:VisualElement name="joystick-pad" class="joystick-pad">
+                    <ui:VisualElement class="joystick-cross joystick-cross-h" />
+                    <ui:VisualElement class="joystick-cross joystick-cross-v" />
+                    <ui:VisualElement name="joystick-nub" class="joystick-nub" />
+                </ui:VisualElement>
+                <ui:Label text="移动" class="joystick-caption" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="combo-chip" class="combo-chip hidden">
+                <ui:Label name="combo-label" text="连吞 ×2" class="combo-label" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="context-toast" class="context-toast hidden">
+                <ui:Label name="context-toast-label" text="目标过大" class="context-toast-label" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="floating-xp-layer" class="floating-xp-layer" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="settings-screen" class="screen overlay-screen hidden">
+            <ui:VisualElement class="modal settings-modal glass-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:VisualElement>
+                        <ui:Label text="系统面板" class="panel-kicker" />
+                        <ui:Label text="设置" class="modal-title" />
+                    </ui:VisualElement>
+                    <ui:Button name="settings-close-button" text="×" class="icon-button" />
+                </ui:VisualElement>
+
+                <ui:ScrollView class="settings-scroll">
+                    <ui:VisualElement class="settings-section">
+                        <ui:Label text="音频" class="section-title" />
+                        <ui:VisualElement class="settings-row">
+                            <ui:Label text="主音量" class="settings-label" />
+                            <ui:Slider name="master-volume-slider" low-value="0" high-value="100" value="80" class="settings-slider" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="settings-row">
+                            <ui:Label text="音效" class="settings-label" />
+                            <ui:Slider name="sfx-volume-slider" low-value="0" high-value="100" value="85" class="settings-slider" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="settings-section">
+                        <ui:Label text="画面" class="section-title" />
+                        <ui:VisualElement class="settings-row">
+                            <ui:Label text="特效质量" class="settings-label" />
+                            <ui:Slider name="vfx-quality-slider" low-value="0" high-value="2" value="2" class="settings-slider" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="settings-row">
+                            <ui:Label text="屏幕震动" class="settings-label" />
+                            <ui:Slider name="shake-slider" low-value="0" high-value="100" value="100" class="settings-slider" />
+                        </ui:VisualElement>
+                        <ui:Toggle name="reduced-motion-toggle" label="减少动态效果" value="false" class="settings-toggle" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="settings-section">
+                        <ui:Label text="触控" class="section-title" />
+                        <ui:VisualElement class="settings-row">
+                            <ui:Label text="摇杆尺寸" class="settings-label" />
+                            <ui:Slider name="joystick-size-slider" low-value="80" high-value="130" value="100" class="settings-slider" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="settings-row">
+                            <ui:Label text="摇杆透明度" class="settings-label" />
+                            <ui:Slider name="joystick-opacity-slider" low-value="30" high-value="100" value="75" class="settings-slider" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+
+                <ui:VisualElement class="modal-actions">
+                    <ui:Button name="settings-defaults-button" text="恢复默认" class="menu-button menu-button-quiet" />
+                    <ui:Button name="settings-apply-button" text="应用" class="menu-button menu-button-primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pause-screen" class="screen overlay-screen hidden">
+            <ui:VisualElement class="modal pause-modal glass-panel">
+                <ui:Label text="游戏暂停" class="panel-kicker" />
+                <ui:Label text="已暂停" class="modal-title" />
+                <ui:Label text="城市模拟已冻结" class="modal-subtitle" />
+                <ui:VisualElement class="menu-stack">
+                    <ui:Button name="resume-button" text="继续游戏" class="menu-button menu-button-primary" />
+                    <ui:Button name="pause-settings-button" text="设置" class="menu-button" />
+                    <ui:Button name="restart-button" text="重新开始" class="menu-button" />
+                    <ui:Button name="back-title-button" text="返回标题" class="menu-button menu-button-quiet" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="gameover-screen" class="screen overlay-screen hidden">
+            <ui:VisualElement class="modal result-modal glass-panel">
+                <ui:Label text="入侵战报" class="panel-kicker" />
+                <ui:Label name="result-title" text="城市已被重塑" class="modal-title" />
+                <ui:Label name="result-rank" text="第 2 名" class="result-rank" />
+                <ui:VisualElement class="result-grid">
+                    <ui:VisualElement class="result-stat">
+                        <ui:Label text="最终等级" class="panel-kicker" />
+                        <ui:Label name="result-level" text="8" class="result-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="result-stat">
+                        <ui:Label text="总经验" class="panel-kicker" />
+                        <ui:Label name="result-xp" text="3,420" class="result-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="result-stat">
+                        <ui:Label text="吞噬数量" class="panel-kicker" />
+                        <ui:Label name="result-count" text="96" class="result-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="result-stat">
+                        <ui:Label text="单次最高" class="panel-kicker" />
+                        <ui:Label name="result-best" text="+280" class="result-value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="modal-actions">
+                    <ui:Button name="play-again-button" text="再玩一次" class="menu-button menu-button-primary" />
+                    <ui:Button name="result-title-button" text="返回标题" class="menu-button menu-button-quiet" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="fade-layer" class="fade-layer hidden" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
